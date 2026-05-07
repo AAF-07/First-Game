@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://c3fypquyx8gma"]
+
+[ext_resource type="Script" path="res://Script/p_slime.gd" id="1_dtg61"]
+[ext_resource type="Texture2D" uid="uid://c1sfm6griveea" path="res://Aset/brackeys_platformer_assets/sprites/slime_purple.png" id="1_f8yf0"]
+[ext_resource type="PackedScene" uid="uid://dmglrqqikemnv" path="res://Scene/killzone.tscn" id="2_d4hgd"]
+[ext_resource type="Script" path="res://RayCastlefet.gd" id="3_8tt8a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qccct"]
+atlas = ExtResource("1_f8yf0")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a65rh"]
+atlas = ExtResource("1_f8yf0")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnvoc"]
+atlas = ExtResource("1_f8yf0")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i815t"]
+atlas = ExtResource("1_f8yf0")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3eamk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qccct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a65rh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnvoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i815t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyv5"]
+size = Vector2(8, 10)
+
+[node name="P Slime" type="Node2D"]
+script = ExtResource("1_dtg61")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_3eamk")
+autoplay = "default"
+frame = 3
+frame_progress = 0.46602
+
+[node name="Killzone" parent="." instance=ExtResource("2_d4hgd")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("RectangleShape2D_4gyv5")
+
+[node name="RayCastright" type="RayCast2D" parent="."]
+target_position = Vector2(8, 0)
+
+[node name="RayCastlefet" type="RayCast2D" parent="."]
+target_position = Vector2(-8, 0)
+script = ExtResource("3_8tt8a")

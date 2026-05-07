@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://fj1b6sp34ors"]
+
+[ext_resource type="Script" uid="uid://1mg8ydj55j2u" path="res://Script/slime.gd" id="1_lw23u"]
+[ext_resource type="Texture2D" uid="uid://ctl3dsnwrsarm" path="res://Aset/brackeys_platformer_assets/sprites/slime_green.png" id="1_n0xlw"]
+[ext_resource type="PackedScene" uid="uid://dmglrqqikemnv" path="res://Scene/killzone.tscn" id="3_vnxak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnxak"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(0, 54, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bte5j"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(24, 54, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efpik"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(48, 54, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtkqw"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isrhp"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxwaw"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhsre"]
+atlas = ExtResource("1_n0xlw")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_abf2f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnxak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bte5j")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_efpik")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtkqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isrhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxwaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhsre")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_byv4y"]
+size = Vector2(8, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bte5j"]
+size = Vector2(6, 9)
+
+[node name="G Slime" type="Node2D" unique_id=1629171561]
+light_mask = 2
+script = ExtResource("1_lw23u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=962471013]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_abf2f")
+autoplay = "default"
+frame_progress = 0.46323133
+
+[node name="RayCastright" type="RayCast2D" parent="." unique_id=2069010466]
+target_position = Vector2(8, 0)
+
+[node name="RayCastleft" type="RayCast2D" parent="." unique_id=1806532430]
+target_position = Vector2(-8, 0)
+
+[node name="getdamage" type="Area2D" parent="." unique_id=1130662326]
+position = Vector2(2, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="getdamage" unique_id=712314505]
+position = Vector2(-2, -3)
+shape = SubResource("RectangleShape2D_byv4y")
+
+[node name="Killzone" parent="." unique_id=545977936 instance=ExtResource("3_vnxak")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1113293642]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bte5j")
+
+[connection signal="body_entered" from="getdamage" to="." method="_on_getdamage_body_entered"]
