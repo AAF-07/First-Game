@@ -66,6 +66,20 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_vnxak"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_byv4y"]
 size = Vector2(8, 2)
 
@@ -90,6 +104,7 @@ target_position = Vector2(-8, 0)
 
 [node name="getdamage" type="Area2D" parent="." unique_id=1130662326]
 position = Vector2(2, -3)
+script = SubResource("GDScript_vnxak")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="getdamage" unique_id=712314505]
 position = Vector2(-2, -3)
@@ -101,4 +116,4 @@ shape = SubResource("RectangleShape2D_byv4y")
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_bte5j")
 
-[connection signal="body_entered" from="getdamage" to="." method="_on_getdamage_body_entered"]
+[connection signal="body_entered" from="getdamage" to="getdamage" method="_on_body_entered"]

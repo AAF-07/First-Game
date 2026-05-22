@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cj1ublp2bwsoo"]
+
+[ext_resource type="Script" uid="uid://wxh1ykmjhgty" path="res://start_menu.gd" id="1_jwbto"]
+
+[node name="Start_Menu" type="Control" unique_id=990231005]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jwbto")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=435578111]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.316
+anchor_top = 0.36800003
+anchor_right = 0.684
+anchor_bottom = 0.795
+offset_left = -0.03201294
+offset_top = 0.035980225
+offset_right = 0.031982422
+offset_bottom = -0.16003418
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1523508998]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Start Game"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=488804335]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings "
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=922565704]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit Game"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]

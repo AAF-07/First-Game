@@ -17,7 +17,3 @@ func _process(delta):
 		direction = 1 
 		animated_sprite_2d.flip_h = false
 	position.x += direction * speed * delta
-
-
-func _on_getdamage_body_entered(body):
-	print("hit")
